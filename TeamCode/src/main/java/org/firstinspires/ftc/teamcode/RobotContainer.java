@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -42,6 +43,7 @@ public class RobotContainer extends LinearOpMode {
         MecanumDrivetrainSubsystem drivetrain = new MecanumDrivetrainSubsystem(hardwareMap);
         ShooterSubsystem shooter = new ShooterSubsystem(hardwareMap);
         IntakeSubsystem intake = new IntakeSubsystem(hardwareMap);
+        AprilTag april = new AprilTag(drivetrain, imu);
 
         //init buttons
         Button left_bumper = new GamepadButton(driverOP, GamepadKeys.Button.LEFT_BUMPER);
@@ -78,6 +80,20 @@ public class RobotContainer extends LinearOpMode {
 
             if(driverOP.getButton(GamepadKeys.Button.DPAD_DOWN)){
                 imu.resetYaw();
+            }
+
+            boolean wasAligning = false;
+            if (gamepad1.y) {               //hold to align to face apriltag
+                if (!wasAligning) {          // only resets during 1st loop
+                    runtime.reset();
+                    april.resetPID();
+                }
+                double dt = runtime.seconds();
+                runtime.reset();
+
+                LLResult result = limelight.getLatestResult();
+                april.faceTag(result, dt);
+                wasAligning = true;
             }
 
             drivetrain.setPower(imu, x, y, rx);

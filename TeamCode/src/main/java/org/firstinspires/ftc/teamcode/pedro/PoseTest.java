@@ -8,16 +8,21 @@ import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+import static java.lang.Math.toRadians;
+
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 @Autonomous
-public class AutonTest extends OpMode {
+public class PoseTest extends OpMode {
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
     //TODO add startPose and finishPose
-    private final Pose startPose = p.of(0,0,0);
-    private final Pose finishPose = p.of(0,0,0);
+    private final Pose startPose = p.of(7.5,8,0);
+    private final Pose finishPose = p.of(84,12,toRadians(90));
+    private Path path(){
+        return line(startPose, finishPose).linear(startPose, finishPose);
+    }
 
     @Override
     public void init() {
@@ -28,11 +33,12 @@ public class AutonTest extends OpMode {
 
     @Override
     public void start() {
-        //schedule.follow(follower, line(startPose, finishPose).linear(startPose, finishPose));
+        schedule(follow(follower, path()));
     }
 
     @Override
     public void loop() {
-
+        follower.update();
+        Scheduler.execute();
     }
 }
