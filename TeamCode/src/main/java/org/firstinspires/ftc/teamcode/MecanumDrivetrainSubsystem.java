@@ -21,7 +21,7 @@ public class MecanumDrivetrainSubsystem extends SubsystemBase {
     public MecanumDrivetrainSubsystem(HardwareMap hardwareMap) {
         //retrieve motors from hardware map
         frontLeft = hardwareMap.get(DcMotorEx.class, "frontLeft"); //port 2 expansion
-        frontRight = hardwareMap.get(DcMotorEx.class, "frontRight"); //port 1 control
+        frontRight = hardwareMap.get(DcMotorEx.class, "rr"); //port 1 control
         backLeft = hardwareMap.get(DcMotorEx.class, "backLeft"); //port 1 expansion
         backRight = hardwareMap.get(DcMotorEx.class, "backRight"); //port 2 control
 

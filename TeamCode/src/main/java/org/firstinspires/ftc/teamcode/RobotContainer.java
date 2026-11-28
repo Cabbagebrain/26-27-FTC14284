@@ -14,6 +14,7 @@ import com.seattlesolvers.solverslib.command.button.GamepadButton;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
 import com.seattlesolvers.solverslib.gamepad.GamepadKeys;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 
 @TeleOp
@@ -53,7 +54,9 @@ public class RobotContainer extends LinearOpMode {
 
         //bind command to buttons
         left_bumper.toggleWhenPressed(
-                new InstantCommand(() -> shooter.runShooter(.95)),
+                //new InstantCommand(() -> shooter.runShoo
+                // ter(.95)),
+                new InstantCommand(() -> shooter.runShooter(1180)),
                 new InstantCommand(shooter::stopShooter)
         );
 
@@ -61,7 +64,7 @@ public class RobotContainer extends LinearOpMode {
                 .whenReleased(new StopShoot(shooter, intake));
 
         right_bumper.toggleWhenPressed(
-                new InstantCommand(() -> intake.runFeedIntake(0.8)),
+                new InstantCommand(() -> intake.runFeedIntake(0.60)),
                 new InstantCommand(intake::stopFeedIntake)
         );
 
@@ -103,10 +106,12 @@ public class RobotContainer extends LinearOpMode {
                 drivetrain.drive();
             }
 
+            telemetry.addData("Tag Detected?",limelight.getLatestResult().isValid());
             telemetry.addData("Flywheel Draw (V)", shooter.getShooter().getCurrent(CurrentUnit.AMPS)*1.3);
             telemetry.addData("Intake Draw (V)", intake.getIntake().getCurrent(CurrentUnit.AMPS)*1.3);
             telemetry.addData("Feed Draw (V)", intake.getFeed().getCurrent(CurrentUnit.AMPS)*1.3);
             telemetry.addData("Loader Draw (V)", intake.getLoader().getCurrent(CurrentUnit.AMPS)*1.3);
+            telemetry.addData("IMU Heading", imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES));
             telemetry.update();
         }
     }

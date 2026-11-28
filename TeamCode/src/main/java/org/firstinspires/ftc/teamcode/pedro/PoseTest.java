@@ -19,10 +19,8 @@ public class PoseTest extends OpMode {
     private final PoseFactory p = PoseFactory.degrees();
     //TODO add startPose and finishPose
     private final Pose startPose = p.of(7.5,8,0);
-    private final Pose finishPose = p.of(84,12,toRadians(90));
-    private Path path(){
-        return line(startPose, finishPose).linear(startPose, finishPose);
-    }
+    private final Pose finishPose = p.of(19.5,20
+            ,90);
 
     @Override
     public void init() {
@@ -34,6 +32,12 @@ public class PoseTest extends OpMode {
     @Override
     public void start() {
         schedule(follow(follower, path()));
+    }
+
+    //poses from before
+
+    private Path path() {
+        return line(startPose, finishPose).linear(startPose, finishPose);
     }
 
     @Override

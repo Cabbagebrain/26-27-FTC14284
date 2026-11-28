@@ -17,7 +17,7 @@ import java.util.List;
 
 public class ThreeWheelTuner extends Procedure {
 
-    private static String leftEncoderName = "lf";
+    private static String leftEncoderName = "fr";
     private static String rightEncoderName = "rr";
     private static String strafeEncoderName = "lr";
 
