@@ -41,10 +41,9 @@ public class RobotContainer extends LinearOpMode {
         limelight.start(); // This tells Limelight to start looking!
 
         //init subsystems
-        MecanumDrivetrainSubsystem drivetrain = new MecanumDrivetrainSubsystem(hardwareMap);
+        MecanumDrivetrainSubsystem drivetrain = new MecanumDrivetrainSubsystem();
         ShooterSubsystem shooter = new ShooterSubsystem(hardwareMap);
         IntakeSubsystem intake = new IntakeSubsystem(hardwareMap);
-        AprilTag april = new AprilTag(drivetrain, imu);
 
         //init buttons
         Button left_bumper = new GamepadButton(driverOP, GamepadKeys.Button.LEFT_BUMPER);
@@ -85,25 +84,13 @@ public class RobotContainer extends LinearOpMode {
                 imu.resetYaw();
             }
 
-            boolean wasAligning = false;
-            if (gamepad1.y) {               //hold to align to face apriltag
-                if (!wasAligning) {          // only resets during 1st loop
-                    runtime.reset();
-                    april.resetPID();
-                }
-                double dt = runtime.seconds();
-                runtime.reset();
-
-                LLResult result = limelight.getLatestResult();
-                april.faceTag(result, dt);
-                wasAligning = true;
+            if(driverOP.getButton(GamepadKeys.Button.Y))
+            {
+                //drivetrain.targetTrack();
             }
-
-            drivetrain.setPower(imu, x, y, rx);
-            if (driverOP.getButton(GamepadKeys.Button.DPAD_LEFT)) {
-                drivetrain.slowDrive();
-            } else {
-                drivetrain.drive();
+            else
+            {
+                drivetrain.setPower(x, y, rx);
             }
 
             telemetry.addData("Tag Detected?",limelight.getLatestResult().isValid());

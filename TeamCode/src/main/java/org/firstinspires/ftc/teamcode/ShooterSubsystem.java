@@ -71,8 +71,8 @@ public class ShooterSubsystem extends SubsystemBase {
     private final Servo gate;
     private final VoltageSensor battery;
 
-    private static final double kV = 0.000556;   // power per tick/sec
-    private static final double kP = 0.0098;       // power per tick/sec of error
+    private static final double kV = 0.0006;   // power per tick/sec
+    private static final double kP = 0.009;       // power per tick/sec of error
     private static final double NOMINAL_VOLTAGE = 12.0;
     private static final double AT_SPEED_TOLERANCE = 50;  // ticks/sec
 

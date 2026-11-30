@@ -12,8 +12,4 @@ public class Constants {
         public static final double MAX_PID_OUTPUT = 1.0;
 
     }
-    public static class AprilConstants {
-        public static final double DESIRED_TA = 0;
-        public static final double DESIRED_TX = 0;
-    }
 }
