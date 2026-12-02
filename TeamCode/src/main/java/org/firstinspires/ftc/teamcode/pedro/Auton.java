@@ -27,13 +27,13 @@ public class Auton extends OpMode {
     private final PoseFactory p = PoseFactory.degrees();
     private final Pose start = p.of(60, 8, 90); //PARKED IN FRONT OF GOAL
     private final Pose pivot = p.of(60, 20, 180);
-    private final Pose garden = p.of(7.5,8,180);
-    private final Pose shootPose = p.of(60,131.5,270);
+    private final Pose garden = p.of(8,8,180);
+    private final Pose shootPose = p.of(60,131,270);
     private final Pose park = p.of(10, 100, 0);
     private final Pose control = p.of(40.75,10.75, 180);
     private final Pose control2 = p.of(28.75,100.75, 270);
-    private ShooterSubsystem shooter = new ShooterSubsystem(hardwareMap);
-    private IntakeSubsystem intake = new IntakeSubsystem(hardwareMap);
+    private ShooterSubsystem shooter;
+    private IntakeSubsystem intake;
 
     private Path path1() {
         return line(start, pivot).linear(start, pivot);
@@ -54,11 +54,13 @@ public class Auton extends OpMode {
     private Command fire() {
         return sequential(
                 instant(() -> shooter.runShooter(1180)),
+                //instant(() -> shooter.setPower(.8)),
                 instant(() -> waitMs(2000)),
                 instant(() -> shooter.openGate()),
                 instant(() -> intake.startLoad(.5)),
                 instant(() -> waitMs(1000)),
                 instant(() -> shooter.stopShooter()),
+                //instant(() -> shooter.setPower(0)),
                 instant(() -> shooter.closeGate()),
                 instant(() -> intake.stopLoad())
         );
@@ -80,7 +82,8 @@ public class Auton extends OpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
-
+        intake = new IntakeSubsystem(hardwareMap);
+        shooter = new ShooterSubsystem(hardwareMap);
     }
 
     @Override

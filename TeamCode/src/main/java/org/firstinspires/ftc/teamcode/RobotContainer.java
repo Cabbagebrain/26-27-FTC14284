@@ -54,7 +54,8 @@ public class RobotContainer extends LinearOpMode {
 
         //bind command to buttons
         left_bumper.toggleWhenPressed(
-                //new InstantCommand(() -> shooter.runShooter(.95)),
+                //new InstantCommand(() -> shooter.setPower(.95)),
+                //new InstantCommand(() -> shooter.setPower(0))
                 new InstantCommand(() -> shooter.runShooter(1180)),
                 new InstantCommand(shooter::stopShooter)
         );
