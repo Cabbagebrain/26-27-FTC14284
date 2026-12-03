@@ -20,17 +20,17 @@ public class LimelightSubsystem
         limelight.pipelineSwitch(0);
     }
 
-    public Pose3D getTargetPose()
+    public double getTargetPose()
     {
         limelight.start();
 
         LLResult llResult = limelight.getLatestResult();
 
-        if ((llResult != null) && llResult.isValid())
+        if (llResult != null && llResult.isValid())
         {
-            return llResult.getBotpose();
+            return llResult.getTx();
         }
 
-        else return null;
+        return Double.NaN;
     }
 }
