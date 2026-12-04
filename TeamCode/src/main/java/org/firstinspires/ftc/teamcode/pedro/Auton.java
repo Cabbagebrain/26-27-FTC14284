@@ -14,6 +14,7 @@ import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+import static com.pedropathing.ivy.pedro.PedroCommands.hold;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -27,11 +28,12 @@ public class Auton extends OpMode {
     private final PoseFactory p = PoseFactory.degrees();
     private final Pose start = p.of(60, 8, 90); //PARKED IN FRONT OF GOAL
     private final Pose pivot = p.of(60, 20, 180);
-    private final Pose garden = p.of(8,8,180);
+    private final Pose garden = p.of(11,8,180);
+    private final Pose pivot2 = p.of(23,23,180);
     private final Pose shootPose = p.of(60,131,270);
-    private final Pose park = p.of(10, 100, 0);
-    private final Pose control = p.of(40.75,10.75, 180);
-    private final Pose control2 = p.of(28.75,100.75, 270);
+    private final Pose park = p.of(12, 98, 0);
+    private final Pose control1 = p.of(51.0511, 7.034, 0);
+    private final Pose control2 = p.of(27.02, 108.49, 0);
     private ShooterSubsystem shooter;
     private IntakeSubsystem intake;
 
@@ -40,7 +42,11 @@ public class Auton extends OpMode {
     }
 
     private Path path2() {
-        return Paths.curve(pivot, control, garden).constant(180);
+        return Paths.curve(pivot, control1, garden).tangent();
+    }
+
+    private Path pathPre3() {
+        return Paths.line(garden, pivot2).linear(garden, pivot2);
     }
 
     private Path path3() {
@@ -53,15 +59,16 @@ public class Auton extends OpMode {
 
     private Command fire() {
         return sequential(
-                instant(() -> shooter.runShooter(1180)),
-                //instant(() -> shooter.setPower(.8)),
-                instant(() -> waitMs(2000)),
+                //instant(() -> shooter.runShooter(1180)),
+                instant(() -> shooter.setPower(.78)),
+                instant(() -> intake.runFeedIntake(.7)),
+                instant(() -> intake.startLoad(.4)),
+                waitMs(2000),
                 instant(() -> shooter.openGate()),
-                instant(() -> intake.startLoad(.5)),
-                instant(() -> waitMs(1000)),
+                waitMs(2000),
                 instant(() -> shooter.stopShooter()),
-                //instant(() -> shooter.setPower(0)),
                 instant(() -> shooter.closeGate()),
+                instant(() -> intake.stopFeedIntake()),
                 instant(() -> intake.stopLoad())
         );
     }
@@ -71,7 +78,7 @@ public class Auton extends OpMode {
                 follow(follower, path1()),
                 parallel(
                     follow(follower, path2()),
-                    instant(() -> intake.runFeedIntake(.6))
+                    instant(() -> intake.runFeedIntake(.7))
                 )
         );
     }
@@ -88,11 +95,18 @@ public class Auton extends OpMode {
 
     @Override
     public void start() {
-        schedule(fire());
-        schedule(intakeGarden());
-        schedule(follow(follower, path3()));
-        schedule(fire());
-        schedule(follow(follower, path4()));
+        schedule(
+                sequential(
+                        hold(follower, start),
+                        fire(),
+                        intakeGarden(),
+                        follow(follower, pathPre3()),
+                        follow(follower, path3()),
+                        hold(follower, shootPose),
+                        fire(),
+                        follow(follower, path4())
+                )
+        );
     }
 
     @Override

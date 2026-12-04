@@ -47,6 +47,7 @@ public class ShooterSubsystem extends SubsystemBase {
 
     public void stopShooter() {
         targetVelocity = 0;
+        shooter.setPower(0);
     }
 
     @Override
