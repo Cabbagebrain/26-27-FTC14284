@@ -21,10 +21,10 @@ public class LiveHeadingPIDTuner extends LinearOpMode {
     private DcMotor frontLeft, frontRight, backLeft, backRight;
 
     // PID Coefficients
-    private double Kp = 0.0015;
-    private double Ki = 0.0005;
-    private double Kd = 0.001;
-    private double Kf = 0.05;
+    private double Kp = 0;
+    private double Ki = 0;
+    private double Kd = 0;
+    private double Kf = 0;
 
     //tuning step size
     private final double delta = 0.0001;
@@ -45,10 +45,10 @@ public class LiveHeadingPIDTuner extends LinearOpMode {
         pidController.setAngleTarget(90);
 
         // Motor initialization
-        frontLeft = hardwareMap.get(DcMotor.class, "frontleft");
-        frontRight = hardwareMap.get(DcMotor.class, "frontright");
-        backLeft = hardwareMap.get(DcMotor.class, "backleft");
-        backRight = hardwareMap.get(DcMotor.class, "backright");
+        frontLeft = hardwareMap.get(DcMotor.class, "frontLeft");
+        frontRight = hardwareMap.get(DcMotor.class, "frontRight");
+        backLeft = hardwareMap.get(DcMotor.class, "backLeft");
+        backRight = hardwareMap.get(DcMotor.class, "backRight");
 
         frontLeft.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         frontRight.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);

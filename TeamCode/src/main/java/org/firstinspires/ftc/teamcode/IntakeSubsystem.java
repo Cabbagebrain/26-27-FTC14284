@@ -15,8 +15,8 @@ public class IntakeSubsystem extends SubsystemBase {
     private DcMotorEx loader;
 
     public IntakeSubsystem(HardwareMap hardwareMap) {
-        intake = hardwareMap.get(DcMotorEx.class, "intake"); //port 3 expansion
-        feed = hardwareMap.get(DcMotorEx.class, "feed"); //port 0 expansion
+        intake = hardwareMap.get(DcMotorEx.class, "lf"); //port 3 expansion
+        feed = hardwareMap.get(DcMotorEx.class, "lr"); //port 0 expansion
         loader = hardwareMap.get(DcMotorEx.class, "loader"); //port 0 control
 
         feed.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);
