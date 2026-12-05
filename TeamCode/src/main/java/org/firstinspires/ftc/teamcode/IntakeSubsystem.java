@@ -25,7 +25,7 @@ public class IntakeSubsystem extends SubsystemBase {
     }
 
     public void runFeedIntake(double power) {
-        feed.setPower(power/2);
+        feed.setPower(power * .4);
         intake.setPower(power);
     }
 
