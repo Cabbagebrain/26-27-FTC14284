@@ -23,7 +23,7 @@ import org.firstinspires.ftc.teamcode.IntakeSubsystem;
 import org.firstinspires.ftc.teamcode.ShooterSubsystem;
 
 @Autonomous
-public class Auton extends OpMode {
+public class Auton8Ball extends OpMode {
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
     private final Pose start = p.of(60, 8, 90); //PARKED IN FRONT OF GOAL

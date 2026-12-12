@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
+
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
@@ -55,7 +57,7 @@ public class RobotContainer extends LinearOpMode {
         left_bumper.toggleWhenPressed(
                 //new InstantCommand(() -> shooter.setPower(.95)),
                 //new InstantCommand(() -> shooter.setPower(0))
-                new InstantCommand(() -> shooter.runShooter(1180)),
+                new InstantCommand(() -> shooter.shootWithVelo(1167)),
                 new InstantCommand(shooter::stopShooter)
         );
 
@@ -97,6 +99,7 @@ public class RobotContainer extends LinearOpMode {
             telemetry.addData("Feed Draw (V)", intake.getFeed().getCurrent(CurrentUnit.AMPS)*1.3);
             telemetry.addData("Loader Draw (V)", intake.getLoader().getCurrent(CurrentUnit.AMPS)*1.3);
             telemetry.addData("IMU Heading", imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES));
+            telemetry.addData("shoot velo", shooter.getVelocity());
             telemetry.update();
         }
     }

@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
+
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -9,13 +11,15 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.Range;
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+
 public class ShooterSubsystem extends SubsystemBase {
 
     private final DcMotorEx shooter;
     private final Servo gate;
     private final VoltageSensor battery;
 
-    private static final double kV = 0.0006;   // power per tick/sec
+    private static final double kV = 0.000639;   // power per tick/sec
     private static final double kP = 0.0004;       // power per tick/sec of error
     private static final double NOMINAL_VOLTAGE = 12.0;
     private static final double AT_SPEED_TOLERANCE = 50;  // ticks/sec
@@ -31,7 +35,7 @@ public class ShooterSubsystem extends SubsystemBase {
 
         shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         shooter.setDirection(DcMotorSimple.Direction.REVERSE);
-        shooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         register();  // makes the CommandScheduler call periodic()
     }
@@ -45,12 +49,17 @@ public class ShooterSubsystem extends SubsystemBase {
         targetVelocity = velocity;
     }
 
+    public void shootWithVelo(int velo)
+    {
+        shooter.setVelocity(velo);
+    }
+
     public void stopShooter() {
         targetVelocity = 0;
         shooter.setPower(0);
     }
 
-    @Override
+    /*@Override
     public void periodic() {
         currentVelocity = shooter.getVelocity();
 
@@ -66,7 +75,7 @@ public class ShooterSubsystem extends SubsystemBase {
         lastPower = (kV * targetVelocity + kP * error) * (NOMINAL_VOLTAGE / voltage);
         lastPower = Range.clip(lastPower, 0, 1);
         shooter.setPower(lastPower);
-    }
+    }*/
 
     public boolean atSpeed() {
         return targetVelocity > 0
